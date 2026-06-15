@@ -1,0 +1,14 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - src
+    excludePaths:
+        - vendor
+    ignoreErrors:
+        # SDK methods return framework Collections; documenting TKey/TValue on
+        # every signature adds noise without catching real bugs.
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
